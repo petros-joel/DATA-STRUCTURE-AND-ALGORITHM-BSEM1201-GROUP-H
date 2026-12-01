@@ -1,3 +1,5 @@
+# Tower of Hanoi recursive algorithm used by the DCOMP320 project.
+
 def tower_of_hanoi(n, source, auxiliary, destination):
     if n == 1:
         print(f"Move disk 1 from {source} to {destination}")
@@ -13,20 +15,21 @@ def tower_of_hanoi(n, source, auxiliary, destination):
     tower_of_hanoi(n - 1, auxiliary, source, destination)
 
 
-print("TOWER OF HANOI SOLVER")
-print("---------------------")
+# Keep the original command-line version working when this file is run directly.
+# The GUI can now import tower_of_hanoi() without being asked for terminal input.
+if __name__ == "__main__":
+    print("TOWER OF HANOI SOLVER")
+    print("---------------------")
 
-try:
-    disks = int(input("Enter the number of disks: "))
+    try:
+        disks = int(input("Enter the number of disks: "))
 
-    if disks <= 0:
-        print("Please enter a number greater than zero.")
-    else:
-        print(f"\nSteps to solve Tower of Hanoi with {disks} disks:\n")
+        if disks <= 0:
+            print("Please enter a number greater than zero.")
+        else:
+            print(f"\nSteps to solve Tower of Hanoi with {disks} disks:\n")
+            tower_of_hanoi(disks, "A", "B", "C")
+            print(f"\nMinimum number of moves: {2 ** disks - 1}")
 
-        tower_of_hanoi(disks, "A", "B", "C")
-
-        print(f"\nMinimum number of moves: {2 ** disks - 1}")
-
-except ValueError:
-    print("Invalid input. Please enter a whole number.")
+    except ValueError:
+        print("Invalid input. Please enter a whole number.")
